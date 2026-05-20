@@ -31,11 +31,9 @@ def setup_database():
             FOREIGN KEY (passenger_id) REFERENCES passengers (passenger_id)
         )''')
 
-    # Insert Mock Data
     cursor.execute("INSERT OR IGNORE INTO flights VALUES ('AI126', 'CLT', '2026-06-16 08:00')")
     cursor.execute("INSERT OR IGNORE INTO passengers (name, flight_id) VALUES ('Anshruta Chougule', 'AI126')")
     
-    # Assuming Anshruta is ID 1
     cursor.execute("INSERT OR IGNORE INTO inventory (tag_id, passenger_id, slot_number) VALUES ('CLAIM_12345', 1, 'Slot A-10')")
 
     connection.commit()
