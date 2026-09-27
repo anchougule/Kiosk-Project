@@ -182,7 +182,6 @@ export default function Home() {
 
   const t = translations[lang];
 
-  //Clears current scanner reference after each use to prevent excessive RAM usage
   const clearScanner = useCallback(async () => {
     if (scannerRef.current) {
       // Error handling for clearing scanner
